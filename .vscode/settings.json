@@ -8,15 +8,28 @@
         "-synctex=1",
         "-interaction=nonstopmode",
         "-file-line-error",
+        "-output-directory=%OUTDIR%",
         "%DOC%"
+      ]
+    },
+    {
+      "name": "copy-pdf",
+      "command": "cp",
+      "args": [
+        "%OUTDIR%/%DOCFILE%.pdf",
+        "%DIR%/"
       ]
     }
   ],
   "latex-workshop.latex.recipes": [
     {
       "name": "lualatex",
-      "tools": ["lualatex"]
+      "tools": [
+        "lualatex",
+        "copy-pdf"
+      ]
     }
   ],
-  "latex-workshop.latex.recipe.default": "lualatex"
+  "latex-workshop.latex.recipe.default": "lualatex",
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/build/%RELATIVE_DIR%"
 }

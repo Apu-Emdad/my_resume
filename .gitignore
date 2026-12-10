@@ -20,3 +20,6 @@
 *.toc
 *.vrb
 *.xdv
+
+# Build folder
+build/
