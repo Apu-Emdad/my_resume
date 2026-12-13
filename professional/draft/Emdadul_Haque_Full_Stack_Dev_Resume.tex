@@ -1,0 +1,399 @@
+% !TEX program = lualatex
+\documentclass[a4paper]{article}
+
+\usepackage[
+  left=35pt,
+  right=35pt,
+  top=35pt,
+  bottom=35pt
+]{geometry}
+
+\usepackage{fontspec}
+\setmainfont{Lato}
+
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{accsupp}
+\newcommand{\icon}[1]{\BeginAccSupp{method=escape,ActualText={}}#1\EndAccSupp{}}
+\usepackage[none]{hyphenat}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
+\definecolor{linkblue}{HTML}{2459A6}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=linkblue,
+  pdfauthor={Emdadul Haque Apu},
+  pdftitle={Emdadul Haque Apu - Software Engineer Resume}
+}
+
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ==========================================================
+% TYPOGRAPHY
+% ==========================================================
+
+\newcommand{\bodyfont}{%
+  \fontsize{11pt}{13pt}\selectfont
+}
+
+\newcommand{\sectionfont}{%
+  \fontsize{12pt}{14pt}\selectfont\bfseries
+}
+
+% ==========================================================
+% ALIGNMENT
+% ==========================================================
+
+% Main content starts at page margin.
+%
+% Secondary lines:
+% x = 37.125pt
+%
+% Bullet text:
+% x = 47.0156pt
+
+\newlength{\secondaryindent}
+\setlength{\secondaryindent}{10pt}
+
+\newlength{\listindent}
+\setlength{\listindent}{18.5pt}
+
+% ==========================================================
+% SECTION TITLE
+% ==========================================================
+
+\newcommand{\sectiontitle}[1]{%
+  \par
+  \vspace{14pt}
+  {\sectionfont #1}\par
+  \vspace{6pt}
+}
+
+% ==========================================================
+% BULLET
+% ==========================================================
+
+\newlength{\bulletgap}
+\setlength{\bulletgap}{4pt}
+
+\newcommand{\resumebullet}[1]{%
+  \begingroup
+  \leftskip=\listindent
+  \parindent=0pt
+  \noindent
+  \llap{%
+    \raisebox{0.15ex}{%
+      \fontsize{7}{7}\selectfont -
+    }%
+    \hspace{6pt}%
+  }%
+  #1\par
+  \endgroup
+  \vspace{\bulletgap}%
+}
+
+% ==========================================================
+% SECONDARY INDENTED LINE
+% ==========================================================
+
+\newcommand{\secondaryline}[1]{%
+  \par
+  \begingroup
+  \leftskip=\secondaryindent
+  \noindent
+  #1\par
+  \endgroup
+}
+
+% ==========================================================
+% EXPERIENCE HEADER
+% ==========================================================
+
+\newcommand{\experienceheader}[3]{%
+  \noindent
+  \textbf{#1}, \textit{#2}%
+  \hfill
+  \mbox{#3}%
+  \par
+  \vspace{1pt}
+}
+
+% ==========================================================
+% PROJECT
+% ==========================================================
+
+\newcommand{\projecttitle}[2]{%
+  \textbf{#1}, \textit{#2}\par
+}
+
+\newcommand{\projecttech}[1]{%
+  \secondaryline{\textit{#1}}%
+}
+
+% ==========================================================
+% COURSE
+% ==========================================================
+
+\newcommand{\course}[2]{%
+  \textbf{#1 --- IBM, }\textit{Coursera}\par
+  \secondaryline{#2}%
+}
+
+% ==========================================================
+% SKILL
+% ==========================================================
+
+\newcommand{\skill}[2]{%
+  \textbf{#1} --- #2\par
+  \vspace{3pt}%
+}
+
+% ==========================================================
+% DOCUMENT
+% ==========================================================
+
+\begin{document}
+
+\bodyfont
+
+% ==========================================================
+% HEADER
+% ==========================================================
+
+{\fontsize{16pt}{19.2pt}\selectfont\bfseries
+  Emdadul Haque Apu}
+\hspace{6pt}{\fontsize{13pt}{15.6pt}\selectfont\color{gray}·}\hspace{6pt}
+{\fontsize{13pt}{15.6pt}\selectfont\itshape
+  Software Engineer}
+
+\par\vspace{11pt}
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll}
+  \mbox{%
+    \href{mailto:emdadulhaqueofficial4@gmail.com}
+    {emdadulhaqueofficial4@gmail.com}}
+  &
+  \mbox{%
+    \href{tel:+8801786698132}
+    {+880178-6698132}}
+  &
+  \mbox{Dhaka, Bangladesh}
+  \\
+  [9pt]
+  \mbox{%
+    \href{https://linkedin.com/in/apu-emdad}
+    {linkedin.com/in/apu-emdad}}
+  &
+  \mbox{%
+    \href{https://github.com/Apu-Emdad}
+    {github.com/Apu-Emdad}}
+  &
+  \mbox{%
+    \href{https://dev.to/apu_emdad}
+    {dev.to/apu\_emdad}}
+\end{tabular*}
+
+\par\vspace{16pt}
+
+% ==========================================================
+% SUMMARY
+% ==========================================================
+
+Full-stack software engineer with nearly 4 years of experience building scalable enterprise applications, REST APIs, and microservices with React, Node.js/NestJS, and PostgreSQL, deployed with Docker and Kubernetes.\par
+
+% ==========================================================
+% PROFESSIONAL EXPERIENCE
+% ==========================================================
+
+\sectiontitle{EXPERIENCE}
+
+\experienceheader
+{Full Stack Engineer L2}
+{Manush AI Platform LTD}
+{Aug 2025 -- Present}
+
+\resumebullet{Delivered 50+ full-stack modules with React and NestJS, supporting large-scale enterprise workflows}
+
+\resumebullet{Cut PostgreSQL query times by up to 20x on billions of records using indexes and materialized views}
+
+\resumebullet{Scaled report generation with RabbitMQ and Redis caching, cutting time from 10+ minutes to under 30s}
+
+\resumebullet{Built and maintained 7 microservices on Kubernetes, deploying via a GitHub Actions (CI/CD) pipeline with multi-stage Docker images, Azure Container Registry, and AKS}
+
+
+
+\resumebullet{Implemented Redis-based locking to prevent race conditions for 100+ concurrent users}
+
+\resumebullet{Built 20+ cron jobs automating background processing, scheduled tasks, and data synchronization}
+
+\resumebullet{Built a CX support console for data reconciliation issues, reducing developer escalations by 3x}
+
+\resumebullet{Led feature delivery, code reviews, and technical estimation in Agile sprints while mentoring developers}
+
+\resumebullet{Built GitHub Actions CI/CD pipelines automating unit testing, end-to-end testing, and deployment}
+
+\resumebullet{Designed Role-Based Access Control (RBAC) with JWT and cookie-based auth}
+
+
+\resumebullet{Built responsive frontends with React, TypeScript, Next.js, Mantine UI, Redux Toolkit, and TanStack Query}
+
+\resumebullet{Used Claude Code for coding, debugging, and docs; automated PR reviews with a Claude-based CI check}
+
+\vspace{13pt}
+
+\experienceheader
+{Software Engineer}
+{TechHub, Save the Children International}
+{Jan 2023 -- Aug 2025}
+
+
+
+\resumebullet{Built a React-NestJS-based SaaS CMS and successfully shipped 3+ client projects using the platform}
+
+\resumebullet{Built Express REST APIs for 10+ applications with PostgreSQL schema design and validation}
+
+\resumebullet{Cut MongoDB query response times by 40\% using indexing and aggregation pipelines}
+
+\resumebullet{Improved app performance by 40--80\% through leaner data fetching and efficient state management}
+
+\resumebullet{Built reusable UI components with React, Vue, and Next.js across 7+ applications}
+
+\resumebullet{Delivered 2+ PowerApps solutions with the Data Analytics team, automating field data collection}
+
+% ==========================================================
+% EDUCATION
+% ==========================================================
+
+\sectiontitle{EDUCATION}
+
+\textbf{MSc in Computer Science and Engineering},
+\textit{Jahangirnagar University}%
+\hfill
+\mbox{Sep 2025 -- Dec 2026}\par
+
+\vspace{1pt}
+
+\resumebullet{Advanced coursework: Modern Cryptography, Digital Forensics, Neuroinformatics}
+
+\resumebullet{Building expertise in secure systems and data-intensive computing}
+
+\resumebullet{Research in progress: Detecting stealthy malicious npm packages (install-script and single-command attacks) using public malware benchmarks}
+
+% ==========================================================
+% SKILLS
+% ==========================================================
+
+\sectiontitle{SKILLS}
+
+\skill{Language}{JavaScript, TypeScript, SQL}
+
+\skill{Backend}{Node.js, NestJS, Express.js, REST APIs, RabbitMQ, BullMQ}
+
+\skill{Databases/ORMs}{PostgreSQL, MongoDB, Redis, Prisma, TypeORM, Mongoose}
+
+\skill{Frontend}{React, Vue, Next.js, Redux Toolkit, React Hook Form, Formik}
+
+\skill{Styling/UI}{Tailwind CSS, Material UI, Mantine UI}
+
+\skill{Testing}{Jest, Vitest, Supertest}
+
+\skill{DevOps/Cloud}{Docker, Kubernetes, Git, GitHub Actions (CI/CD), Azure (AKS, ACR), AWS (EC2, S3), Linux}
+
+\skill{Concepts}{Microservices, System Design, OOP}
+
+% ==========================================================
+% PAGE 2
+% ==========================================================
+
+\newpage
+\setlength{\bulletgap}{2pt}
+
+\vspace*{-12pt}
+
+\bodyfont
+
+% ==========================================================
+% PROJECTS
+% ==========================================================
+
+\sectiontitle{PROJECTS}
+
+\projecttitle
+{Prism}
+{Field Force Automation Platform (FMCG, Bangladesh)}
+
+\projecttech{· NestJS · React · PostgreSQL · RabbitMQ · Redis · Prisma · Mantine UI · Redux Toolkit · TanStack Query · ExcelJS}
+
+\vspace{7.64pt}
+
+\resumebullet{Shipped 10+ full-stack features and mobile APIs enabling real-time operations with cross-functional teams}
+
+\resumebullet{Built ExcelJS reporting for FMCG field operations, including market survey analysis across millions of retailers and real-time daily sales vs. target reports}
+
+\resumebullet{Generated materialized views and applied necessary schema tuning for analytics over billions of records}
+
+\resumebullet{Created cron-based scheduling systems for automated reporting, data sync, and backend workflows}
+
+\vspace{6pt}
+
+\projecttitle
+{SCI-React-Admin}
+{Custom CMS Platform (3+ projects delivered)}
+
+\projecttech{· NestJS · React · PostgreSQL · TypeORM · Material UI · React Hook Form · Redux Toolkit · RTK Query · Axios}
+
+\vspace{7.64pt}
+
+\resumebullet{Developed a full-stack CMS using React, NestJS, and PostgreSQL with modular architecture}
+
+\resumebullet{Designed and optimized database schema and queries using TypeORM for scalable data access}
+
+\resumebullet{Implemented role-based access control (RBAC) for secure content and user management}
+
+\resumebullet{Reduced redundant API calls and improved performance by up to 80\% through caching and optimization}
+
+% ==========================================================
+% COURSES
+% ==========================================================
+
+\sectiontitle{COURSES}
+
+\course
+{Introduction to DevOps}
+{Fundamentals of CI/CD, IaC, automated deployments, microservices, and DevOps culture.}
+
+\vspace{6pt}
+
+\course
+{Introduction to Containers w/ Docker, Kubernetes \& OpenShift}
+{Fundamentals of containerization, Kubernetes architecture, and YAML-based cloud-native deployment.}
+
+% ==========================================================
+% LANGUAGES
+% ==========================================================
+
+\sectiontitle{LANGUAGES}
+
+\textbf{English} --- Professional proficiency\par
+
+\textbf{Bangla} --- Native Proficiency\par
+
+% ==========================================================
+% CERTIFICATIONS
+% ==========================================================
+
+\sectiontitle{CERTIFICATIONS}
+
+\textbf{Duolingo English Test}
+(Score --- 125, CEFR Level --- B2--C1)
+
+\end{document}
